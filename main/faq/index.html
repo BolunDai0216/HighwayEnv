@@ -11,13 +11,13 @@
 <link rel="index" title="Index" href="../genindex/" /><link rel="search" title="Search" href="../search/" /><link rel="next" title="Publications" href="../content/publications/" /><link rel="prev" title="Make your own environment" href="../make_your_own/" />
         <link rel="canonical" href="https://highway-env.farama.org/faq.html" />
 
-    <link rel="shortcut icon" href="../_static/highway-favicon.png"/><!-- Generated with Sphinx 7.4.7 and Furo 2023.08.19.dev1 -->
+    <link rel="shortcut icon" href="../_static/highway-favicon.png"/><!-- Generated with Sphinx 7.4.7 and Celshast 0.0.1 -->
         <title>Frequently Asked Questions - HighwayEnv Documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=5b1a364e" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/celshast.css?v=9fbfb63d" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=1c205c3a" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=82c8b628" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/celshast-extensions.css?v=42bfddca" />
     
     
 
@@ -226,9 +226,9 @@
 <li class="toctree-l2"><a class="reference internal" href="../environments/parking/">Parking</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../environments/intersection/">Intersection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../environments/racetrack/">Racetrack</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../environments/exit/">Exit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../environments/lane_keeping/">Lane Keeping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../environments/two_way/">Two Way</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/exit/">Exit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../environments/u_turn/">U-Turn</a></li>
 </ul>
 </li>
@@ -265,7 +265,8 @@
 <p class="caption" role="heading"><span class="caption-text">Development</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference external" href="https://github.com/Farama-Foundation/HighwayEnv">GitHub</a></li>
-<li class="toctree-l1"><a class="reference external" href="https://github.com/Farama-Foundation/HighwayEnv/blob/main/README.md">Contribute to the Docs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/Farama-Foundation/HighwayEnv/blob/main/CONTRIBUTING.md">Contribute to the Docs</a></li>
 </ul>
 
 </div>
@@ -291,7 +292,7 @@
             <span>Back to top</span>
           </a>
           <div class="content-icon-container"><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/Farama-Foundation/HighwayEnv/edit/master/docs/faq.md" title="Edit this page">
+  <a class="muted-link" href="https://github.com/Farama-Foundation/HighwayEnv/edit/main/docs/faq.md" title="Edit this page">
     <svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
       <path d="M4 20h4l10.5 -10.5a1.5 1.5 0 0 0 -4 -4l-10.5 10.5v4" />
@@ -379,6 +380,24 @@ uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> <
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uv<span class="w"> </span>run<span class="w"> </span>pytest
 </pre></div>
 </div>
+</section>
+<section id="what-are-the-unit-test-coverage-requirements-for-contributions">
+<span id="faq-coverage"></span><h2>What are the unit test coverage requirements for contributions?<a class="headerlink" href="#what-are-the-unit-test-coverage-requirements-for-contributions" title="Link to this heading">¶</a></h2>
+<p>Our CI runs two coverage checks on pull requests and pushes to <code class="docutils literal notranslate"><span class="pre">main</span></code> and <code class="docutils literal notranslate"><span class="pre">test/**</span></code> branches:</p>
+<ul class="simple">
+<li><p><strong>Total coverage</strong> — the <code class="docutils literal notranslate"><span class="pre">highway_env</span></code> package must stay at <strong>≥ 85%</strong> line coverage.</p></li>
+<li><p><strong>Diff coverage</strong> — lines you add or change in <code class="docutils literal notranslate"><span class="pre">highway_env/</span></code> must be <strong>≥ 80%</strong> covered by tests.</p></li>
+</ul>
+<p>Diff coverage only applies to lines you add or modify in <code class="docutils literal notranslate"><span class="pre">highway_env/</span></code>; it does not require every legacy gap in the package to be filled in one PR. Total coverage guards the overall baseline.</p>
+<p>Run the same checks locally before opening a PR:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>just<span class="w"> </span>coverage<span class="w">                              </span><span class="c1"># both checks (diff vs origin/main)</span>
+just<span class="w"> </span>coverage-total<span class="w">                        </span><span class="c1"># ≥ 85% on highway_env</span>
+just<span class="w"> </span>coverage-diff<span class="w">                         </span><span class="c1"># ≥ 80% on changed highway_env lines</span>
+just<span class="w"> </span>coverage-diff<span class="w"> </span>upstream<span class="w">                </span><span class="c1"># diff vs upstream/main</span>
+just<span class="w"> </span>coverage-diff<span class="w"> </span>upstream<span class="w"> </span>my-feature<span class="w">     </span><span class="c1"># diff vs upstream/my-feature</span>
+</pre></div>
+</div>
+<p>Pass <code class="docutils literal notranslate"><span class="pre">remote</span></code> and <code class="docutils literal notranslate"><span class="pre">branch</span></code> as positional arguments (<code class="docutils literal notranslate"><span class="pre">just</span> <span class="pre">coverage-diff</span> <span class="pre">upstream</span> <span class="pre">my-feature</span></code>). See <a class="reference external" href="https://github.com/Farama-Foundation/HighwayEnv/blob/main/CONTRIBUTING.md#test-coverage">CONTRIBUTING.md</a> for the full contributor guide.</p>
 </section>
 <section id="my-videos-are-too-fast-have-a-low-framerate">
 <h2>My videos are too fast / have a low framerate.<a class="headerlink" href="#my-videos-are-too-fast-have-a-low-framerate" title="Link to this heading">¶</a></h2>
@@ -481,6 +500,7 @@ In order to also render these intermediate simulation frames, the following shou
 <li><a class="reference internal" href="#when-i-try-to-make-an-environment-i-get-an-error-gymnasium-error-namenotfound-environment-highway-doesn-t-exist">When I try to make an environment, I get an error <code class="docutils literal notranslate"><span class="pre">gymnasium.error.NameNotFound:</span> <span class="pre">Environment</span> <span class="pre">highway</span> <span class="pre">doesn't</span> <span class="pre">exist.</span></code></a></li>
 <li><a class="reference internal" href="#i-try-to-train-an-agent-using-the-kinematics-observation-and-an-mlp-model-but-the-resulting-policy-is-not-optimal-why">I try to train an agent using the Kinematics Observation and an MLP model, but the resulting policy is not optimal. Why?</a></li>
 <li><a class="reference internal" href="#how-do-i-set-up-a-development-environment-with-pinned-dependency-versions">How do I set up a development environment with pinned dependency versions?</a></li>
+<li><a class="reference internal" href="#what-are-the-unit-test-coverage-requirements-for-contributions">What are the unit test coverage requirements for contributions?</a></li>
 <li><a class="reference internal" href="#my-videos-are-too-fast-have-a-low-framerate">My videos are too fast / have a low framerate.</a></li>
 </ul>
 </li>
@@ -571,7 +591,7 @@ In order to also render these intermediate simulation frames, the following shou
     <script src="../_static/documentation_options.js?v=a5603611"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../_static/scripts/furo.js?v=7660844c"></script>
+    <script src="../_static/scripts/celshast.js?v=a788a8c6"></script>
     <script src="../_static/thebelab-helper.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>

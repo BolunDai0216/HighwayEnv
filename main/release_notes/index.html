@@ -11,13 +11,13 @@
 <link rel="index" title="Index" href="../genindex/" /><link rel="search" title="Search" href="../search/" /><link rel="prev" title="Bibliography" href="../bibliography/" />
         <link rel="canonical" href="https://highway-env.farama.org/release_notes/index.html" />
 
-    <link rel="shortcut icon" href="../_static/highway-favicon.png"/><!-- Generated with Sphinx 7.4.7 and Celshast 0.0.1 -->
+    <link rel="shortcut icon" href="../_static/highway-favicon.svg"/><!-- Generated with Sphinx 7.4.7 and Celshast 0.0.2 -->
         <title>Release Notes - HighwayEnv Documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/celshast.css?v=9fbfb63d" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/celshast.css?v=c1bb3f29" />
     <link rel="stylesheet" type="text/css" href="../_static/jupyter-sphinx.css?v=1c205c3a" />
     <link rel="stylesheet" type="text/css" href="../_static/thebelab.css" />
-    <link rel="stylesheet" type="text/css" href="../_static/styles/celshast-extensions.css?v=42bfddca" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/celshast-extensions.css?v=88aa31df" />
     
     
 
@@ -230,6 +230,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../environments/two_way/">Two Way</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../environments/exit/">Exit</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../environments/u_turn/">U-Turn</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../environments/random_road/">Random Road</a></li>
 </ul>
 </li>
 </ul>
@@ -244,6 +245,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../dynamics/road/road/">Road</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dynamics/road/neighbour_vehicles/">Neighbour vehicles</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dynamics/road/regulation/">Road regulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../dynamics/road/procedural_generation/">Procedural Generation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dynamics/vehicle/kinematics/">Kinematics</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dynamics/vehicle/controller/">Control</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../dynamics/vehicle/behavior/">Behavior</a></li>
@@ -325,6 +327,42 @@
             
             <section class="tex2jax_ignore mathjax_ignore" id="release-notes">
 <h1>Release Notes<a class="headerlink" href="#release-notes" title="Link to this heading">¶</a></h1>
+<section id="release-v1-12-2">
+<h2>v1.12.2: Bug fixes, documentation improvements and experimental random road environment<a class="headerlink" href="#release-v1-12-2" title="Link to this heading">¶</a></h2>
+<p><em>Released on 2026-12-01 - <a class="reference external" href="https://github.com/Farama-Foundation/HighwayEnv/releases/tag/v1.12.2">GitHub</a> - <a class="reference external" href="https://pypi.org/project/highway-env/v1.12.2/">PyPI</a></em></p>
+<h1>HighwayEnv v1.12.2</h1>
+<p>This is a bugfix release which also brings documentation improvements and an experimental environment.</p>
+<h2>Experimental (<strong>unstable</strong>)</h2>
+<ul>
+<li>A new <code>random-road</code> environment which features procedural generation of road network by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/JosephParayil/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/JosephParayil">@JosephParayil</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4887387814" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/715" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/715/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/715">#715</a>)</li>
+</ul>
+<h2>Bug fix</h2>
+<ul>
+<li>Fixed an unexpected crash when initializing <code>LidarObservation</code> with specific number of cells by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DenisDrobyshev/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DenisDrobyshev">@DenisDrobyshev</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5185078613" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/734" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/734/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/734">#734</a>)</li>
+<li>Treat <code>count=0</code> as zero neighbours in <code>Road.close_objects_to</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/yurekami/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/yurekami">@yurekami</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5336095624" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/739" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/739/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/739">#739</a>)</li>
+<li>Pass <code>speed_range</code> from <code>DiscreteAction</code> to <code>ContinuousAction</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mottopanikeiku/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mottopanikeiku">@mottopanikeiku</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5888057264" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/753" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/753/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/753">#753</a>)</li>
+<li>Reject non-finite continuous actions with a clear error by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/blessedefe4real/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/blessedefe4real">@blessedefe4real</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6453156526" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/765" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/765/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/765">#765</a>)</li>
+<li>Raise <code>ValueError</code> when initializing <code>LinearSpline2D</code> with invalid length by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Trenza1ore/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Trenza1ore">@Trenza1ore</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6708135940" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/770" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/770/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/770">#770</a>)</li>
+</ul>
+<h2>Documentation</h2>
+<ul>
+<li>Replace <code>u-turn</code> environment's GIF with an episode recorded by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/sean-from-japan/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/sean-from-japan">@sean-from-japan</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5631517989" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/746" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/746/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/746">#746</a>)</li>
+<li>List all environments in the quickstart by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/NearCai/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/NearCai">@NearCai</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5901248886" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/754" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/754/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/754">#754</a>)</li>
+<li>Fix incorrect configuration key for collision reward in documentation by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/NearCai/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/NearCai">@NearCai</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5908668848" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/755" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/755/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/755">#755</a>)</li>
+<li>Icon &amp; UI improvement for documentation website by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> &amp; <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6535402487" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/766" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/766/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/766">#766</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6538823501" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/767" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/767/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/767">#767</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6694426240" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/768" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/768/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/768">#768</a>)</li>
+</ul>
+<h2>New Contributors</h2>
+<ul>
+<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DenisDrobyshev/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DenisDrobyshev">@DenisDrobyshev</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5185078613" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/734" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/734/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/734">#734</a></li>
+<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/JosephParayil/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/JosephParayil">@JosephParayil</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4887387814" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/715" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/715/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/715">#715</a></li>
+<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/yurekami/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/yurekami">@yurekami</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5336095624" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/739" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/739/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/739">#739</a></li>
+<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/sean-from-japan/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/sean-from-japan">@sean-from-japan</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5631517989" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/746" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/746/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/746">#746</a></li>
+<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/NearCai/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/NearCai">@NearCai</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5901248886" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/754" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/754/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/754">#754</a></li>
+<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mottopanikeiku/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mottopanikeiku">@mottopanikeiku</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5888057264" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/753" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/753/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/753">#753</a></li>
+<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6538823501" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/767" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/767/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/767">#767</a></li>
+<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/blessedefe4real/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/blessedefe4real">@blessedefe4real</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6453156526" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/HighwayEnv/issues/765" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/HighwayEnv/pull/765/hovercard" href="https://github.com/Farama-Foundation/HighwayEnv/pull/765">#765</a></li>
+</ul>
+<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/HighwayEnv/compare/v1.12.1...v1.12.2"><tt>v1.12.1...v1.12.2</tt></a></p></section>
 <section id="release-v1-12-1">
 <h2>v1.12.1: Bug fixes regarding intersection env &amp; enhancements regarding community contributions<a class="headerlink" href="#release-v1-12-1" title="Link to this heading">¶</a></h2>
 <p><em>Released on 2026-08-07 - <a class="reference external" href="https://github.com/Farama-Foundation/HighwayEnv/releases/tag/v1.12.1">GitHub</a> - <a class="reference external" href="https://pypi.org/project/highway-env/v1.12.1/">PyPI</a></em></p>
@@ -616,13 +654,26 @@
           
           <div class="related-pages">
             
-            
+            <a class="prev-page" href="../bibliography/">
+              <svg class="furo-related-icon">
+                <use href="#svg-arrow-right"></use>
+              </svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Bibliography</div>
+                
+              </div>
+            </a>
           </div>
           <div class="bottom-of-page">
             <div class="left-details">
               <div class="copyright">
                 Copyright &#169; 2023 Farama Foundation
               </div>
+              <script defer src="../_static/farama/copyright-year.js"></script>
               <!--
             Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
@@ -658,6 +709,7 @@
             <div class="toc-tree">
               <ul>
 <li><a class="reference internal" href="#">Release Notes</a><ul>
+<li><a class="reference internal" href="#release-v1-12-2">v1.12.2: Bug fixes, documentation improvements and experimental random road environment</a></li>
 <li><a class="reference internal" href="#release-v1-12-1">v1.12.1: Bug fixes regarding intersection env &amp; enhancements regarding community contributions</a></li>
 <li><a class="reference internal" href="#release-v1-12">v1.12: Vehicle behaviour fix, generic merge env, Gymnasium-compliant render behaviour, and docs refresh</a></li>
 <li><a class="reference internal" href="#release-v1-11">v1.11: Python 3.14 support, new env variant, and stability updates</a></li>
@@ -767,185 +819,12 @@
     <script src="../_static/documentation_options.js?v=a5603611"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../_static/scripts/celshast.js?v=a788a8c6"></script>
+    <script src="../_static/scripts/celshast.js?v=704c8ef9"></script>
     <script src="../_static/thebelab-helper.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@^1.0.1/dist/embed-amd.js"></script>
     
-    <script>
-
-      const createProjectsList = (projects, displayImages) => {
-        const ulElem = Object.assign(document.createElement('ul'),
-          {
-            className:'farama-header-menu-list',
-          }
-        )
-        for (let project of projects) {
-          const liElem = document.createElement("li");
-          const aElem = Object.assign(document.createElement("a"),
-            {
-              href: project.link
-            }
-          );
-          liElem.appendChild(aElem);
-          if (displayImages) {
-            const imgElem = Object.assign(document.createElement("img"),
-              {
-                src: project.image ? imagesBasepath + project.image : imagesBasepath + "/farama_black.svg",
-                alt: `${project.name} logo`,
-                className: "farama-black-logo-invert"
-              }
-            );
-            aElem.appendChild(imgElem);
-          }
-          aElem.appendChild(document.createTextNode(project.name));
-          ulElem.appendChild(liElem);
-        }
-        return ulElem;
-      }
-
-      // Create menu with Farama projects by using the API at farama.org/api/projects.json
-      const createCORSRequest = (method, url) => {
-        let xhr = new XMLHttpRequest();
-        xhr.responseType = 'json';
-
-        if ("withCredentials" in xhr) {
-          xhr.open(method, url, true);
-        } else if (typeof XDomainRequest != "undefined") {
-          // IE8 & IE9
-          xhr = new XDomainRequest();
-          xhr.open(method, url);
-        } else {
-          // CORS not supported.
-          xhr = null;
-        }
-        return xhr;
-      };
-
-      const url = 'https://farama.org/api/projects.json';
-      const imagesBasepath = "https://farama.org/assets/images"
-      const method = 'GET';
-      let xhr = createCORSRequest(method, url);
-
-      xhr.onload = () => {
-        const jsonResponse = xhr.response;
-        const sections = {
-          "Core Projects": [],
-          "Foundation": [
-            {
-              name: "About",
-              link: "https://farama.org/about"
-            },
-            {
-              name: "Standards",
-              link: "https://farama.org/project_standards",
-            },
-            {
-              name: "Donate",
-              link: "https://farama.org/donations"
-            }
-          ],
-          "Mature Projects": {
-            "Documentation": [],
-          },
-          "Incubating Projects": {
-            "Documentation": [],
-            "Repositories": [],
-          }
-        }
-
-        // Categorize projects
-        Object.keys(jsonResponse).forEach(key => {
-          projectJson = jsonResponse[key];
-          if (projectJson.website !== null) {
-            projectJson.link = projectJson.website;
-          } else {
-            projectJson.link = projectJson.github;
-          }
-          if (projectJson.type === "core") {
-            sections["Core Projects"].push(projectJson)
-          } else if (projectJson.type == "mature") {
-            if (projectJson.website !== null) {
-              sections["Mature Projects"]["Documentation"].push(projectJson)
-            }
-          } else {
-            if (projectJson.website !== null) {
-              sections["Incubating Projects"]["Documentation"].push(projectJson)
-            } else {
-              sections["Incubating Projects"]["Repositories"].push(projectJson)
-            }
-          }
-        })
-
-        const menuContainer = document.querySelector(".farama-header-menu__body");
-
-        const stackedColumnElem = Object.assign(
-          document.createElement('div'), {
-            style: 'display: flex; flex-direction: column;'
-          }
-        );
-        const stackedKeys = new Set(["Core Projects", "Foundation"]);
-
-        Object.keys(sections).forEach((key, i) => {
-          const sectionElem = Object.assign(
-            document.createElement('div'), {
-              className:'farama-header-menu__section',
-            }
-          )
-          sectionElem.appendChild(Object.assign(document.createElement('span'),
-            {
-              className:'farama-header-menu__section-title' ,
-              innerText: key
-            }
-          ))
-          // is not a list
-          if (sections[key].constructor !== Array) {
-            const subSections = sections[key];
-            const subSectionContainerElem = Object.assign(
-                document.createElement('div'), {
-                  className:'farama-header-menu__subsections-container',
-                  style: 'display: flex'
-                }
-            )
-            Object.keys(subSections).forEach((subKey, i) => {
-              const subSectionElem = Object.assign(
-                document.createElement('div'), {
-                  className:'farama-header-menu__subsection',
-                }
-              )
-              subSectionElem.appendChild(Object.assign(document.createElement('span'),
-                {
-                  className:'farama-header-menu__subsection-title' ,
-                  innerText: subKey
-                }
-              ))
-              const ulElem = createProjectsList(subSections[subKey], key !== 'Foundation');
-              subSectionElem.appendChild(ulElem);
-              subSectionContainerElem.appendChild(subSectionElem);
-            })
-            sectionElem.appendChild(subSectionContainerElem);
-          } else {
-            const projects = sections[key];
-            const ulElem = createProjectsList(projects, true);
-            sectionElem.appendChild(ulElem);
-          }
-          if (stackedKeys.has(key)) {
-            if (!stackedColumnElem.parentNode) {
-              menuContainer.appendChild(stackedColumnElem);
-            }
-            stackedColumnElem.appendChild(sectionElem);
-          } else {
-            menuContainer.appendChild(sectionElem);
-          }
-        });
-      }
-
-      xhr.onerror = function() {
-        console.error("Unable to load projects");
-      };
-
-      xhr.send();
-    </script>
+    <script defer src="https://farama.org/assets/docs/shared.js"></script>
 
     
     <script>
